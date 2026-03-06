@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f9f9f9;
+        }
+        input {
+            width: 100px;
+            height: 40px;
+            margin: 5px;
+            text-align: right;
+        }
+        button {
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            font-size: 18px;
+        }
+        #result {
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Calculator</h1>
+    <input type="text" id="result" disabled />
+    <div>
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button onclick="setOperation('+')">+</button>
+    </div>
+    <div>
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button onclick="setOperation('-')">-</button>
+    </div>
+    <div>
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button onclick="setOperation('*')">*</button>
+    </div>
+    <div>
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="clearResult()">C</button>
+        <button onclick="setOperation('/')">/</button>
+    </div>
+
+    <script>
+        let currentInput = '';
+        let operation = null;
+        let previousInput = '';
+
+        function appendNumber(number) {
+            currentInput += number;
+            updateResult();
+        }
+
+        function setOperation(op) {
+            if (currentInput === '') return;
+            if (previousInput !== '') {
+                calculate();
+            }
+            operation = op;
+            previousInput = currentInput;
+            currentInput = '';
+        }
+
+        function calculate() {
+            let computation;
+            const prev = parseFloat(previousInput);
+            const curr = parseFloat(currentInput);
+            if (isNaN(prev) || isNaN(curr)) return;
+            switch (operation) {
+                case '+':
+                    computation = prev + curr;
+                    break;
+                case '-':
+                    computation = prev - curr;
+                    break;
+                case '*':
+                    computation = prev * curr;
+                    break;
+                case '/':
+                    computation = prev / curr;
+                    break;
+                default:
+                    return;
+            }
+            currentInput = computation;
+            operation = null;
+            previousInput = '';
+            updateResult();
+        }
+
+        function updateResult() {
+            document.getElementById('result').value = currentInput;
+        }
+
+        function clearResult() {
+            currentInput = '';
+            previousInput = '';
+            operation = null;
+            updateResult();
+        }
+    </script>
+</body>
+</html>
